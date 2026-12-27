@@ -56,7 +56,10 @@ class Meter:
         self._socket.close()
 
     def _ask(self, command):
-        self._socket.sendall(command.encode() + b"\n")
+        try:
+            self._socket.sendall(command.encode() + b"\n")
+        except BrokenPipeError:  # not to be mistaken for one of stdout
+            raise OSError("connection closed") from None
         reply = self._lines.readline().decode().strip()
         if not reply:
             raise OSError("connection closed")

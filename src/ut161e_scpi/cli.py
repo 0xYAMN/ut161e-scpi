@@ -3,6 +3,8 @@
 import argparse
 import csv
 import itertools
+import math
+import os
 import sys
 import time
 from datetime import datetime
@@ -46,6 +48,20 @@ def press(meter, args):
     read(meter, args)
 
 
+def count(text):
+    number = int(text)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return number
+
+
+def interval(text):
+    seconds = float(text)
+    if not (math.isfinite(seconds) and seconds >= 0):
+        raise argparse.ArgumentTypeError("must be 0 or more")
+    return seconds
+
+
 def parse(argv):
     connection = argparse.ArgumentParser(add_help=False)
     connection.add_argument("--host", default="127.0.0.1")
@@ -61,8 +77,8 @@ def parse(argv):
 
     command(read, "print one reading")
     sub = command(log, "print readings until Ctrl+C")
-    sub.add_argument("-i", "--interval", type=float, default=0.5, help="seconds")
-    sub.add_argument("-n", "--count", type=int, help="stop after this many")
+    sub.add_argument("-i", "--interval", type=interval, default=0.5, help="seconds")
+    sub.add_argument("-n", "--count", type=count, help="stop after this many")
     sub.add_argument("--csv", action="store_true", help="CSV in SI base units")
     sub = command(press, "press a button of the meter")
     sub.add_argument("button", choices=[k.lower().replace("_", "-") for k in KEYS])
@@ -74,6 +90,10 @@ def main(argv=None):
     try:
         with Meter(args.host, args.port) as meter:
             args.function(meter, args)
+            sys.stdout.flush()
+    except BrokenPipeError:  # stdout's reader left, e.g. `| head`
+        # Python flushes stdout again on exit: give it somewhere to go
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     except (OSError, ValueError) as error:
         sys.exit(f"{args.host}:{args.port}: {error}")
     except KeyboardInterrupt:
