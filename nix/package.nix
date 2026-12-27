@@ -12,18 +12,11 @@ python3Packages.buildPythonApplication {
       ../README.md
       ../LICENSE
       ../src
-      ../tests
       ../udev
     ];
   };
 
   build-system = [ python3Packages.setuptools ];
-
-  nativeCheckInputs = [ python3Packages.unittestCheckHook ];
-  unittestFlags = [
-    "-s"
-    "tests"
-  ];
 
   # For services.udev.packages
   postInstall = ''

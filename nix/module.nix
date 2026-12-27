@@ -15,7 +15,7 @@ in
       type = lib.types.package;
       default = pkgs.callPackage ./package.nix { };
       defaultText = lib.literalExpression "pkgs.callPackage ./package.nix { }";
-      description = "Package providing ut161e-scpi, scpi-log, scpi-ctl and the udev rule.";
+      description = "Package providing ut161e-scpi, ut161e and the udev rule.";
     };
 
     host = lib.mkOption {
