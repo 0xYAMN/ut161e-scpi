@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ut161e-scpi"
+version = "0.1.0"
+description = "SCPI server and logger for the UNI-T UT161E multimeter"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.10"
+
+[project.scripts]
+ut161e-scpi = "ut161e_scpi.bridge:main"
+scpi-log = "ut161e_scpi.log:main"
+scpi-ctl = "ut161e_scpi.ctl:main"
