@@ -75,7 +75,7 @@ No authentication: `--host` on a network address exposes the buttons too.
 
 ```nix
 # flake.nix
-inputs.ut161e-scpi.url = "git+file:///path/to/ut161e-scpi";
+inputs.ut161e-scpi.url = "github:0xYAMN/ut161e-scpi";
 
 # configuration
 imports = [ inputs.ut161e-scpi.nixosModules.default ];
